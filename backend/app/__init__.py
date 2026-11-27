@@ -1,0 +1,1 @@
+"""QueryBridge backend application package."""

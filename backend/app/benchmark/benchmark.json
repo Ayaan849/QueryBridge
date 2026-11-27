@@ -1,0 +1,162 @@
+[
+  {
+    "id": "BM_01",
+    "question": "What is the total revenue from completed orders?",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "ordered": false,
+    "reference_sql": "SELECT SUM(oi.quantity * oi.unit_price) AS total_revenue FROM order_items oi JOIN orders o ON oi.order_id = o.order_id WHERE o.status = 'completed';"
+  },
+  {
+    "id": "BM_02",
+    "question": "List the top 5 products by sales volume.",
+    "difficulty": "medium",
+    "category": "ranking",
+    "ordered": true,
+    "reference_sql": "SELECT p.product_name, SUM(oi.quantity * oi.unit_price) AS total_sales FROM products p JOIN order_items oi ON p.product_id = oi.product_id JOIN orders o ON oi.order_id = o.order_id WHERE o.status = 'completed' GROUP BY p.product_id, p.product_name ORDER BY total_sales DESC LIMIT 5;"
+  },
+  {
+    "id": "BM_03",
+    "question": "What is the total revenue by customer region?",
+    "difficulty": "medium",
+    "category": "group_by",
+    "ordered": true,
+    "reference_sql": "SELECT c.region, SUM(oi.quantity * oi.unit_price) AS total_revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY c.region ORDER BY total_revenue DESC;"
+  },
+  {
+    "id": "BM_04",
+    "question": "How many orders were placed each month in 2025?",
+    "difficulty": "medium",
+    "category": "date_time",
+    "ordered": true,
+    "reference_sql": "SELECT strftime('%Y-%m', order_date) AS month, COUNT(*) AS total_orders FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY month ORDER BY month;"
+  },
+  {
+    "id": "BM_05",
+    "question": "Find customers who have never placed an order.",
+    "difficulty": "hard",
+    "category": "join",
+    "ordered": false,
+    "reference_sql": "SELECT c.customer_name, c.email, c.region FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id WHERE o.order_id IS NULL;"
+  },
+  {
+    "id": "BM_06",
+    "question": "What is the average order value across completed orders?",
+    "difficulty": "hard",
+    "category": "subquery",
+    "ordered": false,
+    "reference_sql": "SELECT AVG(order_total) AS average_order_value FROM (SELECT o.order_id, SUM(oi.quantity * oi.unit_price) AS order_total FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY o.order_id);"
+  },
+  {
+    "id": "BM_07",
+    "question": "List all products in the Electronics category with their prices.",
+    "difficulty": "easy",
+    "category": "filter",
+    "ordered": true,
+    "reference_sql": "SELECT product_name, category, unit_price FROM products WHERE category = 'Electronics' ORDER BY product_name;"
+  },
+  {
+    "id": "BM_08",
+    "question": "Which region generated the highest revenue?",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "ordered": true,
+    "reference_sql": "SELECT c.region, SUM(oi.quantity * oi.unit_price) AS total_revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY c.region ORDER BY total_revenue DESC LIMIT 1;"
+  },
+  {
+    "id": "BM_09",
+    "question": "Show the count of orders broken down by status.",
+    "difficulty": "easy",
+    "category": "group_by",
+    "ordered": true,
+    "reference_sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC;"
+  },
+  {
+    "id": "BM_10",
+    "question": "Show monthly revenue for completed orders in 2025.",
+    "difficulty": "hard",
+    "category": "date_time",
+    "ordered": true,
+    "reference_sql": "SELECT strftime('%Y-%m', o.order_date) AS month, SUM(oi.quantity * oi.unit_price) AS monthly_revenue FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'completed' AND o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY month ORDER BY month;"
+  },
+  {
+    "id": "BM_11",
+    "question": "Count the total number of customers.",
+    "difficulty": "easy",
+    "category": "aggregation",
+    "ordered": false,
+    "reference_sql": "SELECT COUNT(*) AS total_customers FROM customers;"
+  },
+  {
+    "id": "BM_12",
+    "question": "List all customers from the North region.",
+    "difficulty": "easy",
+    "category": "filter",
+    "ordered": true,
+    "reference_sql": "SELECT customer_name, email, region FROM customers WHERE region = 'North' ORDER BY customer_name;"
+  },
+  {
+    "id": "BM_13",
+    "question": "What is the total quantity of items sold across completed orders?",
+    "difficulty": "medium",
+    "category": "aggregation",
+    "ordered": false,
+    "reference_sql": "SELECT SUM(oi.quantity) AS total_items_sold FROM order_items oi JOIN orders o ON oi.order_id = o.order_id WHERE o.status = 'completed';"
+  },
+  {
+    "id": "BM_14",
+    "question": "List products in the Furniture category sorted by unit price descending.",
+    "difficulty": "easy",
+    "category": "filter",
+    "ordered": true,
+    "reference_sql": "SELECT product_name, unit_price FROM products WHERE category = 'Furniture' ORDER BY unit_price DESC;"
+  },
+  {
+    "id": "BM_15",
+    "question": "Count the number of customers in each region.",
+    "difficulty": "easy",
+    "category": "group_by",
+    "ordered": true,
+    "reference_sql": "SELECT region, COUNT(*) AS customer_count FROM customers GROUP BY region ORDER BY customer_count DESC;"
+  },
+  {
+    "id": "BM_16",
+    "question": "Find the total spending of customer Alice Johnson.",
+    "difficulty": "medium",
+    "category": "join",
+    "ordered": false,
+    "reference_sql": "SELECT SUM(oi.quantity * oi.unit_price) AS total_spent FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id WHERE c.customer_name = 'Alice Johnson' AND o.status = 'completed';"
+  },
+  {
+    "id": "BM_17",
+    "question": "Show each product category and the total revenue it generated.",
+    "difficulty": "medium",
+    "category": "group_by",
+    "ordered": true,
+    "reference_sql": "SELECT p.category, SUM(oi.quantity * oi.unit_price) AS category_revenue FROM products p JOIN order_items oi ON p.product_id = oi.product_id JOIN orders o ON oi.order_id = o.order_id WHERE o.status = 'completed' GROUP BY p.category ORDER BY category_revenue DESC;"
+  },
+  {
+    "id": "BM_18",
+    "question": "List the order IDs and dates for all cancelled orders.",
+    "difficulty": "easy",
+    "category": "filter",
+    "ordered": true,
+    "reference_sql": "SELECT order_id, order_date FROM orders WHERE status = 'cancelled' ORDER BY order_date;"
+  },
+  {
+    "id": "BM_19",
+    "question": "What is the maximum unit price among all products?",
+    "difficulty": "easy",
+    "category": "aggregation",
+    "ordered": false,
+    "reference_sql": "SELECT MAX(unit_price) AS max_price FROM products;"
+  },
+  {
+    "id": "BM_20",
+    "question": "Which customer placed the highest number of completed orders?",
+    "difficulty": "hard",
+    "category": "ranking",
+    "ordered": true,
+    "reference_sql": "SELECT c.customer_name, COUNT(o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'completed' GROUP BY c.customer_id, c.customer_name ORDER BY order_count DESC LIMIT 1;"
+  }
+]

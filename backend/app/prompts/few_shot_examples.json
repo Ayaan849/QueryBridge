@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What is the total revenue from completed orders?",
+    "sql": "SELECT SUM(oi.quantity * oi.unit_price) AS total_revenue FROM order_items oi JOIN orders o ON oi.order_id = o.order_id WHERE o.status = 'completed';",
+    "explanation": "Joins order_items and orders, filters to completed orders, and sums historical line-item revenue."
+  },
+  {
+    "question": "List the top 5 products by sales volume.",
+    "sql": "SELECT p.product_name, SUM(oi.quantity * oi.unit_price) AS total_sales FROM products p JOIN order_items oi ON p.product_id = oi.product_id JOIN orders o ON oi.order_id = o.order_id WHERE o.status = 'completed' GROUP BY p.product_id, p.product_name ORDER BY total_sales DESC LIMIT 5;",
+    "explanation": "Groups by product ID and name, computes completed revenue per product, and sorts descending with LIMIT 5."
+  },
+  {
+    "question": "What is the total revenue by customer region?",
+    "sql": "SELECT c.region, SUM(oi.quantity * oi.unit_price) AS total_revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY c.region ORDER BY total_revenue DESC;",
+    "explanation": "Aggregates completed revenue grouped by customer region in descending order."
+  },
+  {
+    "question": "How many orders were placed each month in 2025?",
+    "sql": "SELECT strftime('%Y-%m', order_date) AS month, COUNT(*) AS total_orders FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY month ORDER BY month;",
+    "explanation": "Filters 2025 orders using a half-open date interval, buckets by year-month with strftime, and counts orders chronologically."
+  },
+  {
+    "question": "Find customers who have never placed an order.",
+    "sql": "SELECT c.customer_name, c.email, c.region FROM customers c LEFT JOIN orders o ON c.customer_id = o.customer_id WHERE o.order_id IS NULL;",
+    "explanation": "Performs a LEFT JOIN from customers to orders and filters where order_id IS NULL to isolate inactive users."
+  },
+  {
+    "question": "What is the average order value across completed orders?",
+    "sql": "SELECT AVG(order_total) AS average_order_value FROM (SELECT o.order_id, SUM(oi.quantity * oi.unit_price) AS order_total FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY o.order_id);",
+    "explanation": "Calculates each completed order's monetary sum in a subquery and calculates the overall average."
+  },
+  {
+    "question": "List all products in the Electronics category with their prices.",
+    "sql": "SELECT product_name, category, unit_price FROM products WHERE category = 'Electronics' ORDER BY product_name;",
+    "explanation": "Filters products by category 'Electronics' and orders alphabetically by product name."
+  },
+  {
+    "question": "Which region generated the highest revenue?",
+    "sql": "SELECT c.region, SUM(oi.quantity * oi.unit_price) AS total_revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY c.region ORDER BY total_revenue DESC LIMIT 1;",
+    "explanation": "Groups completed orders by region and retrieves the top region by revenue."
+  },
+  {
+    "question": "Show the count of orders broken down by status.",
+    "sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC;",
+    "explanation": "Groups all orders by their current status and counts occurrences."
+  },
+  {
+    "question": "Show monthly revenue for completed orders in 2025.",
+    "sql": "SELECT strftime('%Y-%m', o.order_date) AS month, SUM(oi.quantity * oi.unit_price) AS monthly_revenue FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'completed' AND o.order_date >= '2025-01-01' AND o.order_date < '2026-01-01' GROUP BY month ORDER BY month;",
+    "explanation": "Groups completed 2025 orders by month and aggregates revenue chronologically."
+  }
+]
